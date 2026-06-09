@@ -1,0 +1,176 @@
+[6/9/2026 1:12 PM] Tsègàb: Html
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Smart Wealth & Investment Calculator</title>
+    <style>
+        :root {
+            --bg-primary: #0f172a;
+            --bg-card: #1e293b;
+            --accent: #10b981;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+        }
+        @media (max-width: 768px) {
+            .container { grid-template-columns: 1fr; }
+        }
+        header {
+            text-align: center;
+            padding: 40px 0;
+            grid-column: 1 / -1;
+        }
+        h1 { margin: 0; color: var(--text-main); font-size: 2.5rem; }
+        p.subtitle { color: var(--text-muted); margin-top: 8px; }
+        .calculator-card {
+            background-color: var(--bg-card);
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.3);
+        }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; color: var(--text-muted); font-weight: 500; }
+        input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+        input:focus { outline: 2px solid var(--accent); }
+        button {
+            width: 100%;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button:hover { background-color: #059669; }
+        .results {
+            margin-top: 32px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            text-align: center;
+        }
+        .result-box {
+            background: rgba(16, 185, 129, 0.1);
+            padding: 16px;
+            border-radius: 8px;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+        .result-box h3 { margin: 0; font-size: 0.9rem; color: var(--text-muted); }
+        .result-box p { margin: 8px 0 0 0; font-size: 1.4rem; font-weight: bold; color: var(--accent); }
+        .ad-space {
+            background-color: var(--bg-card);
+            border: 2px dashed #334155;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            min-height: 400px;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>Smart Wealth Growth Engine</h1>
+        <p class="subtitle">Calculate compound interest projections for high-yield savings plans.</p>
+    </header>
+    <main class="calculator-card">
+        <form id="calcForm">
+            <div class="form-group">
+                <label for="principal">Initial Investment ($)</label>
+                <input type="number" id="principal" value="10000" required>
+            </div>
+            <div class="form-group">
+                <label for="monthly">Monthly Contribution ($)</label>
+                <input type="number" id="monthly" value="500">
+            </div>
+            <div class="form-group">
+                <label for="rate">Annual Interest Rate (%)</label>
+                <input type="number" step="0.
+[6/9/2026 1:12 PM] Tsègàb: 1" id="rate" value="8" required>
+            </div>
+            <div class="form-group">
+                <label for="years">Time Horizon (Years)</label>
+                <input type="number" id="years" value="10" required>
+            </div>
+            <button type="submit">Calculate Projected ROI</button>
+        </form>
+        <div class="results">
+            <div class="result-box">
+                <h3>Total Invested</h3>
+                <p id="resInvested">$0.00</p>
+            </div>
+            <div class="result-box">
+                <h3>Interest Accrued</h3>
+                <p id="resInterest">$0.00</p>
+            </div>
+            <div class="result-box">
+                <h3>Total Value</h3>
+                <p id="resTotal">$0.00</p>
+            </div>
+        </div>
+    </main>
+    <aside class="ad-space">
+        <div>
+            <p style="font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase;">Advertisement Slot</p>
+            <p style="color: var(--accent); font-weight: bold;">High-RPM Contextual Ad Placement Here</p>
+        </div>
+    </aside>
+</div>
+<script>
+    document.getElementById('calcForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const data = {
+            principal: document.getElementById('principal').value,
+            monthlyContribution: document.getElementById('monthly').value,
+            interestRate: document.getElementById('rate').value,
+            years: document.getElementById('years').value
+        };
+        const response = await fetch('/api/calculate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+        const result = await response.json();
+        if (response.ok) {
+            document.getElementById('resInvested').innerText = `$${parseFloat(result.totalInvested).toLocaleString()}`;
+            document.getElementById('resInterest').innerText = `$${parseFloat(result.interestEarned).toLocaleString()}`;
+            document.getElementById('resTotal').innerText = `$${parseFloat(result.totalSavings).toLocaleString()}`;
+        } else {
+            alert("Error running calculation.");
+        }
+    });
+</script>
+</body>
+</html>
