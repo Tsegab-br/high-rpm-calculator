@@ -10,8 +10,9 @@ app.post('/api/calculate', (req, res) => {
     try {
         const { principal, interestRate, years, monthlyContribution } = req.body;
 
-        if (!principal || !interestRate || years) {
-            return res.status(400).json({ error: "Missing required numeric fields." });
+        // Check if values exist and are valid numbers greater than zero
+        if (!principal || !interestRate || !years || parseFloat(interestRate) === 0) {
+            return res.status(400).json({ error: "Please enter valid numbers greater than 0." });
         }
 
         const P = parseFloat(principal);
